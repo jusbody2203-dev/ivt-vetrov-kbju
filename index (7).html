@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e8eef2">
+<title>IVT × VETROV — Калькулятор КБЖУ</title>
+<style>
+:root{--ink:#202a32;--muted:#71808a;--line:#dce5ea;--paper:#f5f8fa;--ice:#e8f0f4;--blue:#b8cbd5;--accent:#617985;--white:#fff;--shadow:0 18px 55px rgba(53,75,87,.10)}
+*{box-sizing:border-box}html{min-height:100%;background:var(--ice)}body{margin:0;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 80% 0%,rgba(255,255,255,.95),transparent 34%),linear-gradient(145deg,#edf3f6 0%,#e6edf1 48%,#f7f9fa 100%);min-height:100vh;padding:24px 15px 38px}
+.shell{max-width:760px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 26px}.brand{font-size:12px;letter-spacing:.2em;font-weight:700}.edition{font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.hero{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.88);border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,.91),rgba(229,238,243,.87));box-shadow:var(--shadow);padding:28px 25px 24px;margin-bottom:16px}.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-64px;top:-88px;background:radial-gradient(circle at 35% 40%,rgba(255,255,255,.95),rgba(175,199,211,.18) 48%,rgba(255,255,255,0) 70%);pointer-events:none}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;font-weight:700}.hero h1{font-size:clamp(28px,6vw,42px);line-height:1.02;letter-spacing:-.045em;margin:13px 0 10px;font-weight:650}.hero p{max-width:490px;margin:0;color:#667681;font-size:14px;line-height:1.55}.hero-mark{position:absolute;right:29px;bottom:17px;color:rgba(85,113,128,.15);font-size:68px;font-weight:200;letter-spacing:-.09em;user-select:none}
+.panel{background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.94);border-radius:24px;padding:23px;box-shadow:0 10px 35px rgba(53,75,87,.065);backdrop-filter:blur(12px)}.section-title{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:750;margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:12px;color:#667681;font-weight:600}.control{width:100%;min-height:48px;border:1px solid var(--line);background:#f9fbfc;border-radius:13px;padding:0 14px;font:inherit;font-size:15px;color:var(--ink);outline:none;transition:border .2s,box-shadow .2s}.control:focus{border-color:#8da8b6;box-shadow:0 0 0 3px rgba(141,168,182,.16)}select.control{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2371808a' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}.hint{font-size:11px;line-height:1.45;color:#89969e;margin-top:1px}.actions{display:flex;gap:10px;margin-top:20px}.btn{border:0;border-radius:14px;min-height:50px;padding:0 19px;font-size:13px;font-weight:700;letter-spacing:.02em;cursor:pointer;transition:transform .15s,opacity .15s}.btn:active{transform:scale(.985)}.btn-primary{background:#26343d;color:#fff;flex:1;box-shadow:0 8px 20px rgba(38,52,61,.15)}.btn-secondary{background:#edf2f5;color:#53636d}
+.error{display:none;color:#9a4d4d;font-size:12px;margin-top:12px}.results{display:none;margin-top:16px}.result-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:14px}.result-head h2{font-size:20px;letter-spacing:-.03em;margin:0}.mini-note{font-size:10px;color:var(--muted);text-align:right;max-width:145px;line-height:1.4}.calories{background:linear-gradient(135deg,#2b3b45,#4e6572);color:white;border-radius:20px;padding:22px 22px 19px;position:relative;overflow:hidden}.calories:after{content:"";position:absolute;width:155px;height:155px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:-38px;top:-70px;box-shadow:0 0 0 18px rgba(255,255,255,.035),0 0 0 38px rgba(255,255,255,.025)}.cal-label{font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:#c5d4dc}.cal-number{font-size:clamp(42px,9vw,58px);font-weight:650;letter-spacing:-.06em;margin:7px 0 2px}.cal-unit{font-size:13px;color:#d4e0e6}.cal-sub{font-size:11px;color:#c5d4dc;margin-top:13px;line-height:1.5;max-width:90%}.cal-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.cal-chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:12px}.cal-chip span{display:block;color:#d3dfe5;font-size:10px;letter-spacing:.08em;text-transform:uppercase}.cal-chip strong{display:block;font-size:18px;margin-top:5px;font-weight:650}.macro-title{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-weight:750;margin:22px 0 12px}.macros{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.macro{border:1px solid var(--line);border-radius:15px;background:#f9fbfc;padding:14px 10px;text-align:center}.macro .dot{width:7px;height:7px;border-radius:50%;background:#7893a1;margin:0 auto 9px}.macro:nth-child(2) .dot{background:#a2adb5}.macro:nth-child(3) .dot{background:#c3d1d8}.macro b{display:block;font-size:23px;letter-spacing:-.04em}.macro span{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-top:4px}.macro small{display:block;font-size:10px;color:#89969e;margin-top:6px}.disclaimer{font-size:11px;line-height:1.55;color:#7d8a92;margin:16px 2px 0}.privacy{display:flex;align-items:flex-start;gap:9px;font-size:11px;line-height:1.5;color:#72818a;background:rgba(230,238,242,.65);padding:12px 14px;border-radius:13px;margin-top:16px}.privacy span:first-child{font-size:14px}.foot{font-size:10px;color:#8a969e;letter-spacing:.08em;text-align:center;margin:22px 0 0}.foot a{color:#667b87;text-decoration:none}
+@media(max-width:520px){body{padding:15px 12px 28px}.hero{padding:24px 20px 26px;border-radius:23px}.hero-mark{font-size:52px;right:20px}.panel{padding:19px;border-radius:21px}.grid{gap:12px}.actions{flex-direction:column}.btn-secondary{min-height:44px}.calories{padding:19px}.macro{padding:12px 6px}.macro b{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top"><div class="brand">IVT × VETROV</div><div class="edition">Nutrition tools · 01</div></header>
+  <section class="hero">
+    <div class="eyebrow">ПИТАНИЕ / ИНДИВИДУАЛЬНЫЙ РАСЧЁТ</div>
+    <h1>Калькулятор<br>КБЖУ</h1>
+    <p>Оцените суточную потребность в энергии и ориентировочное распределение белков, жиров и углеводов.</p>
+    <div class="hero-mark">B·Ж·У</div>
+  </section>
+  <section class="panel">
+    <h2 class="section-title">01 — Ваши параметры</h2>
+    <form id="calcForm" novalidate>
+      <div class="grid">
+        <div class="field">
+          <label for="sex">Пол для формулы</label>
+          <select class="control" id="sex" required><option value="female">Женский</option><option value="male">Мужской</option></select>
+        </div>
+        <div class="field">
+          <label for="age">Возраст, лет</label>
+          <input class="control" id="age" type="number" inputmode="numeric" min="19" max="100" placeholder="Например, 28" required>
+        </div>
+        <div class="field">
+          <label for="height">Рост, см</label>
+          <input class="control" id="height" type="number" inputmode="decimal" min="130" max="220" step="0.1" placeholder="Например, 168" required>
+        </div>
+        <div class="field">
+          <label for="weight">Вес, кг</label>
+          <input class="control" id="weight" type="number" inputmode="decimal" min="35" max="250" step="0.1" placeholder="Например, 62" required>
+        </div>
+        <div class="field full">
+          <label for="activity">Уровень физической активности</label>
+          <select class="control" id="activity" required>
+            <option value="inactive">Низкий — преимущественно сидячий образ жизни</option>
+            <option value="low" selected>Умеренно низкий — прогулки, небольшая активность</option>
+            <option value="active">Активный — регулярные тренировки и движение</option>
+            <option value="very">Очень высокий — интенсивные тренировки / физическая работа</option>
+          </select>
+          <div class="hint">Оценивайте обычную неделю целиком, а не только тренировки.</div>
+        </div>
+        <div class="field full">
+          <label for="goal">Ваша цель</label>
+          <select class="control" id="goal" required>
+            <option value="maintain">Поддержание веса</option>
+            <option value="loss">Постепенное снижение веса (ориентир −10%)</option>
+            <option value="gain">Постепенный набор веса (ориентир +10%)</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" type="submit">Рассчитать КБЖУ <span aria-hidden="true">↗</span></button>
+        <button class="btn btn-secondary" type="reset">Очистить</button>
+      </div>
+      <div class="error" id="error" role="alert"></div>
+    </form>
+  </section>
+  <section class="panel results" id="results" aria-live="polite">
+    <div class="result-head"><h2>Ваш ориентир на день</h2><div class="mini-note">Расчётная оценка,<br>не медицинское назначение</div></div>
+    <div class="calories">
+      <div class="cal-label">Суточная калорийность</div>
+      <div class="cal-number" id="calories">—</div>
+      <div class="cal-unit">ккал / день</div>
+      <div class="cal-sub" id="goalText"></div>
+      <div class="cal-row">
+        <div class="cal-chip"><span>Поддержание</span><strong id="maintenance">—</strong></div>
+        <div class="cal-chip"><span>Основной обмен*</span><strong id="bmr">—</strong></div>
+      </div>
+    </div>
+    <div class="macro-title">Распределение макронутриентов</div>
+    <div class="macros">
+      <div class="macro"><div class="dot"></div><b id="protein">—</b><span>Белки</span><small>20% энергии</small></div>
+      <div class="macro"><div class="dot"></div><b id="fat">—</b><span>Жиры</span><small>30% энергии</small></div>
+      <div class="macro"><div class="dot"></div><b id="carbs">—</b><span>Углеводы</span><small>50% энергии</small></div>
+    </div>
+    <p class="disclaimer">* Основной обмен показан как ориентировочная оценка по формуле Миффлина — Сан Жеора. Поддерживающая калорийность рассчитана по уравнениям Estimated Energy Requirement (National Academies, 2023). Распределение КБЖУ — базовый ориентир 20/30/50, а не индивидуальная лечебная диета. Реальная потребность может отличаться.</p>
+  </section>
+  <div class="privacy"><span>◈</span><span><strong>Конфиденциальность.</strong> Данные рассчитываются прямо в браузере. Они не отправляются на сервер и не сохраняются. После закрытия или обновления страницы введённые значения исчезнут.</span></div>
+  <div class="foot">IVT × VETROV · ПИТАНИЕ</div>
+</div>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const form=$('calcForm'), results=$('results'), error=$('error');
+ const fmt=n=>Math.round(n).toLocaleString('ru-RU');
+ function eer(sex, age, height, weight, activity){
+   if(sex==='female'){
+     if(activity==='inactive') return 584.90-7.01*age+5.72*height+11.71*weight;
+     if(activity==='low') return 575.77-7.01*age+6.60*height+12.14*weight;
+     if(activity==='active') return 710.25-7.01*age+6.54*height+12.34*weight;
+     return 511.83-7.01*age+9.07*height+12.56*weight;
+   }
+   if(activity==='inactive') return 753.07-10.83*age+6.50*height+14.10*weight;
+   if(activity==='low') return 581.47-10.83*age+8.30*height+14.94*weight;
+   if(activity==='active') return 1004.82-10.83*age+6.52*height+15.91*weight;
+   return -517.88-10.83*age+15.61*height+19.11*weight;
+ }
+ function bmrMifflin(sex,age,height,weight){return 10*weight+6.25*height-5*age+(sex==='male'?5:-161)}
+ form.addEventListener('submit',function(e){
+   e.preventDefault(); error.style.display='none';
+   const sex=$('sex').value, age=Number($('age').value), height=Number($('height').value), weight=Number($('weight').value), activity=$('activity').value, goal=$('goal').value;
+   if(!Number.isFinite(age)||age<19||age>100){error.textContent='Калькулятор предназначен для взрослых от 19 лет. Проверьте возраст.';error.style.display='block';results.style.display='none';return}
+   if(!Number.isFinite(height)||height<130||height>220){error.textContent='Проверьте рост: допустимый диапазон — 130–220 см.';error.style.display='block';results.style.display='none';return}
+   if(!Number.isFinite(weight)||weight<35||weight>250){error.textContent='Проверьте вес: допустимый диапазон — 35–250 кг.';error.style.display='block';results.style.display='none';return}
+   const maintenance=eer(sex,age,height,weight,activity);
+   if(!Number.isFinite(maintenance)||maintenance<800){error.textContent='По этим параметрам не удалось получить корректную оценку. Проверьте введённые данные.';error.style.display='block';results.style.display='none';return}
+   const target=maintenance*(goal==='loss'?.90:goal==='gain'?1.10:1);
+   const p=target*.20/4, f=target*.30/9, c=target*.50/4;
+   $('calories').textContent=fmt(target);
+   $('maintenance').textContent=fmt(maintenance)+' ккал';
+   $('bmr').textContent=fmt(bmrMifflin(sex,age,height,weight))+' ккал';
+   $('protein').textContent=fmt(p)+' г'; $('fat').textContent=fmt(f)+' г'; $('carbs').textContent=fmt(c)+' г';
+   $('goalText').textContent=goal==='loss'?'Ориентир для постепенного снижения веса: примерно на 10% ниже расчётной поддерживающей калорийности.':goal==='gain'?'Ориентир для постепенного набора веса: примерно на 10% выше расчётной поддерживающей калорийности.':'Ориентир для поддержания текущего веса.';
+   results.style.display='block'; results.scrollIntoView({behavior:'smooth',block:'start'});
+ });
+ form.addEventListener('reset',()=>{results.style.display='none';error.style.display='none'});
+})();
+</script>
+</body>
+</html>
